@@ -11,7 +11,7 @@ $ErrorActionPreference = 'Stop'
 [Console]::InputEncoding = [Text.UTF8Encoding]::new($false)
 $script:PluginName = 'codex-voice-notify'
 $script:HashPattern = '^[0-9a-fA-F]{64}$'
-$script:CurrentHashPattern = '^(?:sha256:)?[0-9a-fA-F]{64}$'
+$script:CurrentHashPattern = '^(?:[0-9a-fA-F]{64}|sha256:[0-9a-fA-F]{64}(?:/sha256:[0-9a-fA-F]{64})?)\z'
 
 function Stop-HookAction([string]$Message) { throw ('Voice Notify: ' + $Message) }
 function Get-CanonicalPath([string]$Path) {
@@ -209,7 +209,7 @@ function Get-Review([string]$Root, $Listing) {
         if (-not (Test-SamePath $listedPath $source.path)) { continue }
         if ($hook.source -ne 'plugin' -or -not $same) { Stop-HookAction 'The exact hook source is not an installed Voice Notify plugin.' }
         if ($hook.isManaged -or $hook.trustStatus -eq 'managed') { Stop-HookAction "Managed hooks require the administrator's Codex controls." }
-        if ($hook.handlerType -ne 'command' -or $hook.key -isnot [string] -or -not $hook.key -or $hook.currentHash -notmatch $script:CurrentHashPattern -or @('trusted','modified','untrusted') -notcontains $hook.trustStatus) { Stop-HookAction 'Codex did not provide valid exact command hook state.' }
+        if ($hook.handlerType -ne 'command' -or $hook.key -isnot [string] -or -not $hook.key -or $hook.currentHash -isnot [string] -or $hook.currentHash -cnotmatch $script:CurrentHashPattern -or @('trusted','modified','untrusted') -notcontains $hook.trustStatus) { Stop-HookAction 'Codex did not provide valid exact command hook state.' }
         if ($keys.ContainsKey($hook.key)) { Stop-HookAction 'The installed hook list is incomplete or ambiguous. Refusing approval.' }
         $keys[$hook.key] = $true; $selected += $hook
     }

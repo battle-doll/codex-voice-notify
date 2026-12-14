@@ -78,6 +78,25 @@ class HookApprovalTests(unittest.TestCase):
         self.assertNotIn(str(self.temp.name), json.dumps(review))
         self.assertRegex(review["approvalDigest"], r"^[0-9a-f]{64}$")
 
+    def test_single_and_paired_hashes_bind_every_component(self):
+        first, second = "sha256:" + "a" * 64, "sha256:" + "b" * 64
+        pair = first + "/" + second
+        own = self.listing["data"][0]["hooks"][0]
+        for value in ("a" * 64, first, pair):
+            own["currentHash"] = value
+            self.assertEqual(self.snapshot()["hooks"][0]["currentHash"], value)
+        digest = hooks.approval_digest(self.snapshot())
+        own["currentHash"] = first + "/" + first
+        server = FakeServer(self.listing)
+        with self.assertRaises(hooks.HookError):
+            hooks.approve(server, self.root, self.root, digest)
+        self.assertEqual(server.writes, [])
+        for value in (pair + "/" + first, first + "/", first + "/bad", pair + "\\n",
+                      ("b" * 64) + "/" + second, first + "/" + ("b" * 64), [first]):
+            own["currentHash"] = value
+            with self.assertRaises(hooks.HookError):
+                self.snapshot()
+
     def test_approval_upserts_only_exact_keys_and_verifies_trust(self):
         server = FakeServer(self.listing)
         digest = hooks.approval_digest(self.snapshot())

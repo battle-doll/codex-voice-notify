@@ -4,7 +4,7 @@ ObjC.import("Foundation");
 ObjC.bindFunction("realpath", ["char *", ["char *", "void *"]]);
 var PLUGIN = "codex-voice-notify";
 var HASH = /^[0-9a-fA-F]{64}$/;
-var CURRENT_HASH = /^(?:sha256:)?[0-9a-fA-F]{64}$/;
+var CURRENT_HASH = /^(?:[0-9a-fA-F]{64}|sha256:[0-9a-fA-F]{64}(?:\/sha256:[0-9a-fA-F]{64})?)$/;
 var fm = $.NSFileManager.defaultManager;
 
 function fail(message) { throw new Error("Voice Notify: " + message); }
@@ -134,7 +134,7 @@ function review(root, listing) {
         if (path!==src.path) return;
         if (hook.source!=="plugin" || !same) fail("The exact hook source is not an installed Voice Notify plugin.");
         if (hook.isManaged || hook.trustStatus==="managed") fail("Managed hooks require the administrator's Codex controls.");
-        if (hook.handlerType!=="command" || typeof hook.key!=="string" || !hook.key || !CURRENT_HASH.test(hook.currentHash||"") || ["trusted","modified","untrusted"].indexOf(hook.trustStatus)<0) fail("Codex did not provide valid exact command hook state.");
+        if (hook.handlerType!=="command" || typeof hook.key!=="string" || !hook.key || typeof hook.currentHash!=="string" || !CURRENT_HASH.test(hook.currentHash) || ["trusted","modified","untrusted"].indexOf(hook.trustStatus)<0) fail("Codex did not provide valid exact command hook state.");
         selected.push(hook);
     });
     if (!selected.length) fail("Voice Notify is not active in this Codex workspace. Install and enable it first.");

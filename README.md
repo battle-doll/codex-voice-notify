@@ -27,6 +27,8 @@ Voice Notify for Codex supports macOS, Windows, and Linux.
 
 For automatic alerts, use the GitHub package. Review the exact hooks before enabling them. Run the read-only doctor check, then request one test sound. A successful check cannot confirm that your speakers are audible.
 
+The hook review accepts both single and paired SHA-256 values. If either component changes, review the commands again.
+
 | Windows | macOS | Linux |
 |---|---|---|
 | PowerShell · System.Media.SoundPlayer | /bin/sh · afplay | Python 3 · pw-play / paplay / aplay / ffplay |

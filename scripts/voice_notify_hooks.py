@@ -25,7 +25,7 @@ ROOT = pathlib.Path(__file__).resolve().parents[1]
 APP_OVERRIDES = ["-c", "analytics.enabled=false", "-c", "feedback.enabled=false",
                  "-c", 'otel.exporter="none"', "-c", "mcp_servers={}"]
 HASH_RE = re.compile(r"^[0-9a-fA-F]{64}$")
-CURRENT_HASH_RE = re.compile(r"^(?:sha256:)?[0-9a-fA-F]{64}$")
+CURRENT_HASH_RE = re.compile(r"^(?:[0-9a-fA-F]{64}|sha256:[0-9a-fA-F]{64}(?:/sha256:[0-9a-fA-F]{64})?)$")
 
 
 class HookError(RuntimeError):

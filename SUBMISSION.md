@@ -23,7 +23,7 @@ The GitHub package uses Codex lifecycle hooks to play local notifications on Win
 - Data collection: none
 - Behavioral evaluation cases: 10 positive and 5 negative; discovery cases:
   10 direct, 20 indirect, and 20 negative (English/Korean)
-- Release scope — refresh five localized guides and platform checks. Version 0.2.1 retains the diagnostic, hook review and playback capabilities of 0.2.0.
+- Release scope — refresh five localized guides and platform checks. Review both single and paired SHA-256 hook identifiers. Version 0.2.1 retains the diagnostic, hook review and playback capabilities of 0.2.0.
 - Localized setup guides cover five languages and both voices, following the
   user's conversation language while preserving explicit or saved choices.
 - Manifest onboarding: `extensions.com.openai.onboardingSkill` references

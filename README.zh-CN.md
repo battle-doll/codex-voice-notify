@@ -27,6 +27,8 @@
 
 自动提醒请使用 GitHub 版本，启用前先检查钩子命令。运行只读的 doctor 诊断后，请求播放一次测试音并确认是否听得见。
 
+钩子检查支持单个和成对的 SHA-256 值。任一值发生变化时，请重新检查命令。
+
 | Windows | macOS | Linux |
 |---|---|---|
 | PowerShell · System.Media.SoundPlayer | /bin/sh · afplay | Python 3 · pw-play / paplay / aplay / ffplay |

@@ -27,6 +27,8 @@ macOS、Windows、Linux に対応します。
 
 自動通知には GitHub 版を使い、有効化の前にフックのコマンドを確認します。読み取り専用の doctor 診断の後、テスト音を一度鳴らして実際に聞こえるか確認してください。
 
+フックの確認では単独とペアの SHA-256 値に対応します。片方でも変わった場合はコマンドを再確認してください。
+
 | Windows | macOS | Linux |
 |---|---|---|
 | PowerShell · System.Media.SoundPlayer | /bin/sh · afplay | Python 3 · pw-play / paplay / aplay / ffplay |

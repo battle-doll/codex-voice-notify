@@ -27,6 +27,8 @@ macOS, Windows, Linux를 지원합니다.
 
 자동 알림에는 GitHub 패키지를 사용하세요. 활성화 전 훅 명령을 검토하세요. 읽기 전용 doctor 진단 후 테스트 소리를 한 번 요청하고 실제로 소리가 들리는지 확인하세요.
 
+훅 검토는 단일 SHA-256 값과 두 값의 조합을 모두 지원합니다. 한쪽이라도 바뀌면 명령을 다시 검토하세요.
+
 | Windows | macOS | Linux |
 |---|---|---|
 | PowerShell · System.Media.SoundPlayer | /bin/sh · afplay | Python 3 · pw-play / paplay / aplay / ffplay |
