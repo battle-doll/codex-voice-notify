@@ -8,9 +8,9 @@ The GitHub package uses Codex lifecycle hooks to play local notifications on Win
 
 - Slug: `codex-voice-notify`
 - Display name: `Voice Notify for Codex`
-- Developer alias — `배틀돌` ([battle-doll](https://github.com/battle-doll))
+- Developer — [battle-doll](https://github.com/battle-doll)
 - Category: `Developer Tools`
-- Version: `0.2.1`
+- Version: `0.2.2`
 - Platforms: macOS, Windows, Linux
 - Spoken/documentation languages: Korean, Japanese, English, Russian,
   Simplified Chinese
@@ -23,7 +23,7 @@ The GitHub package uses Codex lifecycle hooks to play local notifications on Win
 - Data collection: none
 - Behavioral evaluation cases: 10 positive and 5 negative; discovery cases:
   10 direct, 20 indirect, and 20 negative (English/Korean)
-- Release scope — refresh five localized guides and platform checks. Review both single and paired SHA-256 hook identifiers. Version 0.2.1 retains the diagnostic, hook review and playback capabilities of 0.2.0.
+- Release scope — refresh five localized guides and platform checks. Review both single and paired SHA-256 hook identifiers. Version 0.2.2 retains the diagnostic, hook review and playback capabilities of 0.2.0.
 - Localized setup guides cover five languages and both voices, following the
   user's conversation language while preserving explicit or saved choices.
 - Manifest onboarding: `extensions.com.openai.onboardingSkill` references
@@ -31,10 +31,10 @@ The GitHub package uses Codex lifecycle hooks to play local notifications on Win
   initial guide. Automatic host invocation remains unverified.
 - Public support URL: the existing repository `SUPPORT.md` page.
 - All 100 WAV asset bytes, audio licensing, and notification defaults are
-  unchanged. The historical 0.1.6 code-ontology showcase is not 0.2.1 evidence.
+  unchanged. The historical 0.1.6 code-ontology showcase is not 0.2.2 evidence.
 
 Retain existing release artifacts without overwriting or relabelling them. The
-0.2.1 archive is distinct and must pass exact-file, audio-manifest, checksum,
+0.2.2 archive is distinct and must pass exact-file, audio-manifest, checksum,
 privacy, multilingual documentation, and deterministic-build checks before
 any upload. Report cross-platform automated tests and actual audible lifecycle
 verification separately; dry-runs do not prove audible success on every OS.

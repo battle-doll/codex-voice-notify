@@ -23,7 +23,7 @@ macOS、Windows、Linux に対応します。
 - Codex ライフサイクル音声の設定専用です。一般的な TTS、ナレーション、文字起こし、クラウド通知、任意の OS 音声自動化、スクリーンショットからのアクション抽出には使いません。
 - フック承認には利用者の確認と同意が必要です。確認済みの Voice Notify フックだけを承認し、他のフックや通知設定は変更しません。
 
-**0.2.1 · 배틀돌** · [GitHub](https://github.com/battle-doll/codex-voice-notify/releases) · [SUBMISSION.md](SUBMISSION.md) · [OpenAI](https://developers.openai.com/plugins/deploy/submission)
+**0.2.2 · battle-doll** · [GitHub](https://github.com/battle-doll/codex-voice-notify/releases) · [SUBMISSION.md](SUBMISSION.md) · [OpenAI](https://developers.openai.com/plugins/deploy/submission)
 
 自動通知には GitHub 版を使い、有効化の前にフックのコマンドを確認します。読み取り専用の doctor 診断の後、テスト音を一度鳴らして実際に聞こえるか確認してください。
 
@@ -50,7 +50,7 @@ MIT ライセンスのソースと別途ライセンスされた音声アセッ�
 - `SubagentStop`
 - `Stop`
 
-バージョン 0.2.1 は、2 音声、5 言語、10 イベントに対応する 100 WAV ファイルを同梱します。音声アセットと既定値は変更していません。
+バージョン 0.2.2 は、2 音声、5 言語、10 イベントに対応する 100 WAV ファイルを同梱します。音声アセットと既定値は変更していません。
 
 macOS の通常の再生・設定は標準の `/bin/sh`、`plutil`、`afplay`、`osascript` を使い、Python や Xcode Command Line Tools は不要です。Windows は PowerShell と `System.Media.SoundPlayer` を使います。Linux は Python 3 標準ライブラリと、`pw-play`、`paplay`、`aplay`、`ffplay` の順で最初に見つかった再生ソフトを使います。音声パッケージは自動インストールしません。実行時の再生には外部へのネットワークコードやテレメトリはなく、プロンプト、メッセージ、ツール入力、ツール出力を保存しません。ローカルロックと短い間隔で重複再生を防ぎます。
 
@@ -75,7 +75,7 @@ Windows と macOS で実際に使用される PowerShell `.ps1` および POSIX 
 raw.githack は、GitHub 上のファイルを HTML の Content-Type でブラウザーに配信するための橋渡しにのみ使用しています。
 自己完結型グラフ自体には、実行時の CDN やネットワーク依存関係はありません。
 
-これは過去の 0.1.6 スナップショットで、0.2.1 の Linux・フック承認変更を反映して再生成したものではありません。
+これは過去の 0.1.6 スナップショットで、0.2.2 の Linux・フック承認変更を反映して再生成したものではありません。
 
 ## GitHub からインストール
 
@@ -178,7 +178,7 @@ python3 scripts/voice_notify_config.py mute
 
 ## 互換性
 
-バージョン 0.2.1 は macOS、Windows、Linux をサポートします。macOS の通常の再生・設定は Python 不要で、Windows は標準 PowerShell、Linux は Python 3 と対応再生ソフトを使います。自動フック承認は macOS 標準の `osascript` JXA、Windows 標準 PowerShell、Linux Python 3 を使い、選択した CLI の公式ローカル app-server インターフェイスが必要です。利用できなければ `/hooks` で手動確認します。CLI `0.145.0` 以上が必要です。対応表記はすべてのデスクトップ版や音声環境、headless セッションでの実際の聴取確認を意味しません。
+バージョン 0.2.2 は macOS、Windows、Linux をサポートします。macOS の通常の再生・設定は Python 不要で、Windows は標準 PowerShell、Linux は Python 3 と対応再生ソフトを使います。自動フック承認は macOS 標準の `osascript` JXA、Windows 標準 PowerShell、Linux Python 3 を使い、選択した CLI の公式ローカル app-server インターフェイスが必要です。利用できなければ `/hooks` で手動確認します。CLI `0.145.0` 以上が必要です。対応表記はすべてのデスクトップ版や音声環境、headless セッションでの実際の聴取確認を意味しません。
 
 ## ライセンス
 

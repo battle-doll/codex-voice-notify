@@ -23,7 +23,7 @@ Voice Notify for Codex supports macOS, Windows, and Linux.
 - This plugin handles Codex lifecycle voice setup and settings, not general TTS, narration, transcription, cloud notifications, arbitrary OS audio automation, or screenshot action extraction.
 - Hook approval requires your review and consent. Only the reviewed Voice Notify hooks are approved; unrelated hooks and notification settings remain unchanged.
 
-**0.2.1 · 배틀돌** · [GitHub](https://github.com/battle-doll/codex-voice-notify/releases) · [SUBMISSION.md](SUBMISSION.md) · [OpenAI](https://developers.openai.com/plugins/deploy/submission)
+**0.2.2 · battle-doll** · [GitHub](https://github.com/battle-doll/codex-voice-notify/releases) · [SUBMISSION.md](SUBMISSION.md) · [OpenAI](https://developers.openai.com/plugins/deploy/submission)
 
 For automatic alerts, use the GitHub package. Review the exact hooks before enabling them. Run the read-only doctor check, then request one test sound. A successful check cannot confirm that your speakers are audible.
 
@@ -50,7 +50,7 @@ The plugin plays a local WAV for:
 - `SubagentStop`
 - `Stop`
 
-Version 0.2.1 bundles 100 WAV files: two voice profiles, five languages, and ten lifecycle events. Audio assets and defaults are unchanged.
+Version 0.2.2 bundles 100 WAV files: two voice profiles, five languages, and ten lifecycle events. Audio assets and defaults are unchanged.
 
 macOS uses its bundled `/bin/sh`, `plutil`, `afplay`, and `osascript` for regular playback and settings; Python and Xcode Command Line Tools are unnecessary for those actions. Windows uses PowerShell and `System.Media.SoundPlayer`. Linux uses Python 3's standard library and the first installed player from `pw-play`, `paplay`, `aplay`, or `ffplay`. The plugin installs no audio packages. Runtime playback has no network code or telemetry and never stores prompts, messages, tool input, or tool output. A local lock and cooldown prevent overlapping clips.
 
@@ -73,7 +73,7 @@ outside this Python snapshot's adapter coverage. Publication was explicitly
 authorized. The preview uses raw.githack only as an HTML content-type bridge;
 the workbench itself has no runtime CDN or network dependency.
 
-This is a historical 0.1.6 snapshot; it has not been regenerated for 0.2.1 or the Linux and hook-approval changes.
+This is a historical 0.1.6 snapshot; it has not been regenerated for 0.2.2 or the Linux and hook-approval changes.
 
 ## Install from GitHub
 
@@ -176,7 +176,7 @@ Defaults are `female`, `ko`, a 450 ms minimum interval, and eight events enabled
 
 ## Compatibility
 
-Version 0.2.1 supports macOS, Windows, and Linux. macOS regular playback/settings stay Python-free; Windows uses native PowerShell; Linux requires Python 3 and one supported local player. Hook approval automation uses native macOS `osascript` JXA, native Windows PowerShell, or Linux Python 3, and needs the selected Codex CLI's supported local app-server interface; use manual `/hooks` review if unavailable. Codex CLI `0.145.0` or newer is required. Platform support does not imply that every desktop release, audio backend, or headless session has been audibly verified.
+Version 0.2.2 supports macOS, Windows, and Linux. macOS regular playback/settings stay Python-free; Windows uses native PowerShell; Linux requires Python 3 and one supported local player. Hook approval automation uses native macOS `osascript` JXA, native Windows PowerShell, or Linux Python 3, and needs the selected Codex CLI's supported local app-server interface; use manual `/hooks` review if unavailable. Codex CLI `0.145.0` or newer is required. Platform support does not imply that every desktop release, audio backend, or headless session has been audibly verified.
 
 ## Licensing
 

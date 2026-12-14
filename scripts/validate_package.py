@@ -203,7 +203,7 @@ README_HOOK_TRUST_MARKERS = {
 COMMON_README_MARKERS = (
     "https://developers.openai.com/plugins/deploy/submission",
     "[SUBMISSION.md](SUBMISSION.md)",
-    "0.2.1 · 배틀돌",
+    "0.2.2 · battle-doll",
     "System.Media.SoundPlayer",
     "afplay",
     "pw-play",
@@ -604,7 +604,7 @@ def main() -> int:
     interface = manifest.get("interface")
     if author["name"] != "battle-doll" or author["url"] != "https://github.com/battle-doll":
         fail("unexpected publisher attribution")
-    if not isinstance(interface, dict) or interface.get("developerName") != "배틀돌":
+    if not isinstance(interface, dict) or interface.get("developerName") != "battle-doll":
         fail("unexpected developer display name")
     if set(interface) != EXPECTED_INTERFACE_KEYS:
         fail("plugin interface must contain exactly the release contract keys")

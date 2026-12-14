@@ -23,7 +23,7 @@ macOS, Windows, Linux를 지원합니다.
 - Codex 생명주기 음성 설정만 다룹니다. 일반 TTS·내레이션, 음성 전사, 클라우드 알림, 임의의 OS 오디오 자동화, 스크린샷 작업 추출에는 사용하지 않습니다.
 - 훅 승인에는 사용자 검토와 동의가 필요합니다. 검토한 Voice Notify 훅만 승인하며 다른 훅과 알림 설정은 변경하지 않습니다.
 
-**0.2.1 · 배틀돌** · [GitHub](https://github.com/battle-doll/codex-voice-notify/releases) · [SUBMISSION.md](SUBMISSION.md) · [OpenAI](https://developers.openai.com/plugins/deploy/submission)
+**0.2.2 · battle-doll** · [GitHub](https://github.com/battle-doll/codex-voice-notify/releases) · [SUBMISSION.md](SUBMISSION.md) · [OpenAI](https://developers.openai.com/plugins/deploy/submission)
 
 자동 알림에는 GitHub 패키지를 사용하세요. 활성화 전 훅 명령을 검토하세요. 읽기 전용 doctor 진단 후 테스트 소리를 한 번 요청하고 실제로 소리가 들리는지 확인하세요.
 
@@ -50,7 +50,7 @@ OpenAI와 제휴하거나 OpenAI가 보증한 제품이 아닌 독립 플러그�
 - `SubagentStop`
 - `Stop`
 
-버전 0.2.1에는 음성 프로필 2종, 언어 5종, 이벤트 10종의 모든 조합인 100 WAV 파일이 포함됩니다. 음성 자산과 기본값은 같습니다.
+버전 0.2.2에는 음성 프로필 2종, 언어 5종, 이벤트 10종의 모든 조합인 100 WAV 파일이 포함됩니다. 음성 자산과 기본값은 같습니다.
 
 macOS의 일반 재생·설정은 기본 제공 `/bin/sh`, `plutil`, `afplay`, `osascript`를 사용하며 Python이나 Xcode Command Line Tools가 필요하지 않습니다. Windows는 PowerShell과 `System.Media.SoundPlayer`를 사용합니다. Linux는 Python 3 표준 라이브러리와 `pw-play`, `paplay`, `aplay`, `ffplay` 중 먼저 설치되어 있는 재생기를 사용합니다. 오디오 패키지는 자동 설치하지 않습니다. 런타임 재생에는 네트워크 코드와 텔레메트리가 없으며 프롬프트·메시지·도구 입력·도구 출력을 저장하지 않습니다. 로컬 잠금과 짧은 재생 간격으로 음성 겹침을 방지합니다.
 
@@ -73,7 +73,7 @@ Voice Notify `0.1.6`을 분석해 생성한 결과를 볼 수 있습니다.
 제공하기 위해 raw.githack만 사용하며, 워크벤치 자체에는 런타임 CDN 또는
 네트워크 종속성이 없습니다.
 
-이것은 과거 0.1.6 스냅샷이며 0.2.1의 Linux·훅 승인 변경을 반영해 다시 생성한 결과가 아닙니다.
+이것은 과거 0.1.6 스냅샷이며 0.2.2의 Linux·훅 승인 변경을 반영해 다시 생성한 결과가 아닙니다.
 
 ## GitHub에서 설치
 
@@ -176,7 +176,7 @@ python3 scripts/voice_notify_config.py mute
 
 ## 호환성
 
-버전 0.2.1은 macOS, Windows, Linux를 지원합니다. macOS 일반 재생·설정에는 Python이 필요 없고 Windows는 기본 PowerShell을 사용합니다. Linux에는 Python 3와 지원 로컬 재생기 하나가 필요합니다. 훅 승인 자동화는 macOS 기본 `osascript` JXA, Windows 기본 PowerShell, Linux Python 3를 사용하며 선택한 CLI의 공식 로컬 app-server 인터페이스가 필요합니다. 해당 인터페이스가 없으면 `/hooks` 수동 검토를 사용합니다. Codex CLI `0.145.0` 이상이 필요합니다. 지원 표기는 모든 데스크톱 릴리스·오디오 환경·headless 세션의 실제 청취 검증을 뜻하지 않습니다.
+버전 0.2.2은 macOS, Windows, Linux를 지원합니다. macOS 일반 재생·설정에는 Python이 필요 없고 Windows는 기본 PowerShell을 사용합니다. Linux에는 Python 3와 지원 로컬 재생기 하나가 필요합니다. 훅 승인 자동화는 macOS 기본 `osascript` JXA, Windows 기본 PowerShell, Linux Python 3를 사용하며 선택한 CLI의 공식 로컬 app-server 인터페이스가 필요합니다. 해당 인터페이스가 없으면 `/hooks` 수동 검토를 사용합니다. Codex CLI `0.145.0` 이상이 필요합니다. 지원 표기는 모든 데스크톱 릴리스·오디오 환경·headless 세션의 실제 청취 검증을 뜻하지 않습니다.
 
 ## 라이선스
 

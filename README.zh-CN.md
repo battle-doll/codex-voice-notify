@@ -23,7 +23,7 @@
 - 仅用于 Codex 生命周期语音设置，不用于通用 TTS、旁白、语音转写、云通知、任意系统音频自动化或截图操作提取。
 - 钩子批准需要用户审阅和同意。只批准已审阅的 Voice Notify 钩子，不修改其他钩子或通知设置。
 
-**0.2.1 · 배틀돌** · [GitHub](https://github.com/battle-doll/codex-voice-notify/releases) · [SUBMISSION.md](SUBMISSION.md) · [OpenAI](https://developers.openai.com/plugins/deploy/submission)
+**0.2.2 · battle-doll** · [GitHub](https://github.com/battle-doll/codex-voice-notify/releases) · [SUBMISSION.md](SUBMISSION.md) · [OpenAI](https://developers.openai.com/plugins/deploy/submission)
 
 自动提醒请使用 GitHub 版本，启用前先检查钩子命令。运行只读的 doctor 诊断后，请求播放一次测试音并确认是否听得见。
 
@@ -50,7 +50,7 @@
 - `SubagentStop`
 - `Stop`
 
-版本 0.2.1 包含 100 WAV 文件，覆盖 2 种声音、5 种语言和 10 个事件。语音资源和默认值未变。
+版本 0.2.2 包含 100 WAV 文件，覆盖 2 种声音、5 种语言和 10 个事件。语音资源和默认值未变。
 
 macOS 日常播放和设置使用系统自带的 `/bin/sh`、`plutil`、`afplay`、`osascript`，不需要 Python 或 Xcode Command Line Tools。Windows 使用 PowerShell 和 `System.Media.SoundPlayer`。Linux 使用 Python 3 标准库，并按 `pw-play`、`paplay`、`aplay`、`ffplay` 顺序选择首个已安装播放器，不自动安装音频软件。运行时播放不包含网络代码或遥测，不会存储提示词、消息、工具输入或工具输出。本地锁和短间隔避免声音重叠。
 
@@ -66,7 +66,7 @@ macOS 日常播放和设置使用系统自带的 `/bin/sh`、`plutil`、`afplay`
 
 这仍是静态分析证据，而非运行时证明。Voice Notify 在 Windows 和 macOS 上的实际钩子入口点分别是 PowerShell (`.ps1`) 和 POSIX shell (`.sh`)，超出了此 Python 快照的适配器覆盖范围。此示例在获得明确的发布授权后公开。在线预览仅使用 raw.githack 作为 HTML 内容类型桥接；自包含工作台本身在运行时不依赖 CDN 或网络。
 
-这是历史 0.1.6 快照，并未为 0.2.1 的 Linux 和钩子批准改动重新生成。
+这是历史 0.1.6 快照，并未为 0.2.2 的 Linux 和钩子批准改动重新生成。
 
 ## 从 GitHub 安装
 
@@ -169,7 +169,7 @@ python3 scripts/voice_notify_config.py mute
 
 ## 兼容性
 
-版本 0.2.1 支持 macOS、Windows 和 Linux。macOS 日常播放和设置不依赖 Python，Windows 使用系统 PowerShell，Linux 需要 Python 3 及一种受支持的本地播放器。自动钩子批准使用 macOS 自带的 `osascript` JXA、Windows 自带 PowerShell 或 Linux Python 3，还需要所选 CLI 的官方本地 app-server 接口；不可用时使用 `/hooks` 手动审阅。需要 CLI `0.145.0` 或更高版本。平台支持不代表已在每个桌面版本、音频后端或无图形会话中验证实际听音。
+版本 0.2.2 支持 macOS、Windows 和 Linux。macOS 日常播放和设置不依赖 Python，Windows 使用系统 PowerShell，Linux 需要 Python 3 及一种受支持的本地播放器。自动钩子批准使用 macOS 自带的 `osascript` JXA、Windows 自带 PowerShell 或 Linux Python 3，还需要所选 CLI 的官方本地 app-server 接口；不可用时使用 `/hooks` 手动审阅。需要 CLI `0.145.0` 或更高版本。平台支持不代表已在每个桌面版本、音频后端或无图形会话中验证实际听音。
 
 ## 许可证
 

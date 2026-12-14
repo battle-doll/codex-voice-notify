@@ -62,7 +62,7 @@ function Server(executable, cwd) {
     this.task.standardOutput = this.output; this.task.standardError = $.NSFileHandle.fileHandleWithNullDevice;
     try {
         this.task.launch;
-        this.initializeResult=this.request("initialize", {clientInfo: {name: PLUGIN, version: "0.2.1"}, capabilities: {experimentalApi: true}});
+        this.initializeResult=this.request("initialize", {clientInfo: {name: PLUGIN, version: "0.2.2"}, capabilities: {experimentalApi: true}});
         this.send({method: "initialized"});
     } catch(e) { this.close(); throw e; }
 }

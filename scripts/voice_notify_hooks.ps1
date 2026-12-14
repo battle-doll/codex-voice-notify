@@ -127,7 +127,7 @@ function Start-LocalServer([string]$Executable, [string]$Cwd) {
     $writer.AutoFlush = $true
     $server = @{ Process = $process; Writer = $writer; Id = 0; Pending = $null }
     try {
-        $server.InitializeResult = Invoke-LocalRequest $server 'initialize' @{ clientInfo = @{ name = $script:PluginName; version = '0.2.1' }; capabilities = @{ experimentalApi = $true } }
+        $server.InitializeResult = Invoke-LocalRequest $server 'initialize' @{ clientInfo = @{ name = $script:PluginName; version = '0.2.2' }; capabilities = @{ experimentalApi = $true } }
         $writer.WriteLine('{"method":"initialized"}')
         return $server
     } catch { Stop-LocalServer $server; throw }

@@ -118,7 +118,7 @@ class AppServer:
         threading.Thread(target=self._read, daemon=True).start()
         try:
             self.initialize_result = self.request("initialize", {
-                "clientInfo": {"name": "codex-voice-notify", "version": "0.2.1"},
+                "clientInfo": {"name": "codex-voice-notify", "version": "0.2.2"},
                 "capabilities": {"experimentalApi": True}})
             self._send({"method": "initialized"})
         except BaseException:
