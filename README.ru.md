@@ -2,6 +2,14 @@
 
 [English](README.md) | [한국어](README.ko.md) | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | [Русский](README.ru.md)
 
+## Выберите режим
+
+Для одного уведомления выберите ZIP ручной версии. Укажите язык, установленный голос и одну из трёх фраз. Проверьте текст и запросите одно воспроизведение. Здесь нет фонового наблюдения, хуков или записей голоса. Дальнейшие инструкции относятся к отдельно устанавливаемой автоматической версии.
+
+[codex-voice-notify-0.2.2-manual.zip](https://github.com/battle-doll/codex-voice-notify/releases/download/v0.2.2/codex-voice-notify-0.2.2-manual.zip) · Python 3.9+ · Windows (System.Speech) · macOS (say) · Linux (eSpeak NG / eSpeak)
+
+---
+
 Слышите приватное локальное уведомление, когда Codex требует внимания или завершает работу.
 Поддерживаются macOS, Windows и Linux.
 

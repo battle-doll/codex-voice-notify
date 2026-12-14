@@ -3,6 +3,12 @@
 Report reproducible bugs and feature requests through
 [GitHub Issues](https://github.com/battle-doll/codex-voice-notify/issues).
 
+## On-demand playback
+
+Choose one language and request a voice list. If it is empty, check local voice availability. The manual edition needs Python 3.9+ and Windows PowerShell with System.Speech, macOS say, or eSpeak NG/eSpeak on Linux. Use a text preview before asking for a single playback. No hook setup is necessary.
+
+## Optional automatic edition
+
 Run the bundled settings script's read-only `doctor` first. Include only the
 plugin version, Codex CLI/app versions, operating-system family/version, chosen
 voice/language, event, selected audio backend, and whether approval succeeded.

@@ -1,6 +1,12 @@
 # Privacy Policy
 
-Effective date: October 3, 2026
+Updated December 15, 2026
+
+## Manual edition
+
+The on-demand skill lists installed voices locally and returns choices to the host. Voice labels, language, the selected fixed phrase and command results can appear in the conversation and are subject to the host's data settings. Playback is audible to nearby listeners. The script uses local speech tools, makes no network calls, and never reads lifecycle events or stores preferences. It does not send conversation text to speech tools. There are no accounts, payments, analytics or background listeners.
+
+## Optional automatic edition
 
 Voice Notify for Codex performs local audio playback and local setup only.
 

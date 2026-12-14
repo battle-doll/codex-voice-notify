@@ -1,6 +1,10 @@
 # Terms of Use
 
-Effective date: July 26, 2026
+Updated December 15, 2026
+
+The manual edition uses the local speech engine for a single requested phrase. It contains no recorded voice assets and requires no hook approval. Your platform's voice licenses apply. The software code is provided under the MIT License with no warranty.
+
+## Optional automatic edition
 
 Voice Notify for Codex is provided as-is, without warranty. You are responsible
 for reviewing and trusting the bundled lifecycle hook before enabling it.

@@ -32,6 +32,18 @@ jobs:
           python-version: "3.11"
       - name: Unit tests
         run: python -m unittest discover -s tests -v
+      - name: Build the on-demand package and check silent voice discovery
+        run: |
+          python manual/build.py
+          python -c "import subprocess,sys,json; r=subprocess.run([sys.executable,'manual/notify.py','list','--language','en'],capture_output=True); data=json.loads(r.stdout); assert data['played'] is False and (r.returncode==0 and 'voices' in data or r.returncode==1 and data.get('error')=='local_speech_unavailable')"
+          python -c "import hashlib,pathlib; p=next(pathlib.Path('dist').glob('*-manual.zip')); pathlib.Path('dist/manual-digest.txt').write_text(hashlib.sha256(p.read_bytes()).hexdigest(),encoding='ascii')"
+      - name: Upload on-demand digest
+        uses: actions/upload-artifact@v7
+        with:
+          name: manual-digest-${{ matrix.os }}
+          path: dist/manual-digest.txt
+          if-no-files-found: error
+          retention-days: 1
       - name: Package and WAV validation
         run: python scripts/validate_package.py
       - name: Deterministic release ZIP validation
@@ -208,6 +220,16 @@ jobs:
         with:
           pattern: release-digest-*
           path: release-digests
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: manual-digest-*
+          path: manual-digests
+      - name: Compare the on-demand ZIP on all three platforms
+        shell: bash
+        run: |
+          set -euo pipefail
+          cmp manual-digests/manual-digest-ubuntu-latest/manual-digest.txt manual-digests/manual-digest-windows-latest/manual-digest.txt
+          cmp manual-digests/manual-digest-ubuntu-latest/manual-digest.txt manual-digests/manual-digest-macos-latest/manual-digest.txt
       - name: Require identical macOS, Windows, and Linux ZIP digests
         shell: bash
         run: |

@@ -1,8 +1,12 @@
 # Public plugin submission notes
 
+## On-demand directory candidate
+
+Build with `python manual/build.py`. The manual ZIP contains an explicit, user-invoked skill, a local Python helper, icons and the MIT license. It uses the installed speech engine and requires desktop execution. The listing supports all available countries and five languages. The skill previews three fixed phrases and plays one only when requested. Hook configuration and recorded audio are excluded from this archive.
+
 ## GitHub installation and directory scope
 
-The GitHub package uses Codex lifecycle hooks to play local notifications on Windows, macOS and Linux. [OpenAI submission guidance](https://developers.openai.com/plugins/deploy/submission) excludes bundles with lifecycle hooks from directory submission. Install this edition manually from GitHub. A separate skills-only package would require its own scope and review. The directory displays the selected verified developer identity.
+The GitHub package uses Codex lifecycle hooks to play local notifications on Windows, macOS and Linux. [OpenAI submission guidance](https://developers.openai.com/plugins/deploy/submission) excludes bundles with lifecycle hooks from directory submission. Install this edition manually from GitHub. The separate on-demand package requires its own review. The directory displays the selected verified developer identity.
 
 ## Prepared update package
 

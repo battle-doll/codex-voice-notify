@@ -2,6 +2,14 @@
 
 [English](README.md) | [한국어](README.ko.md) | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | [Русский](README.ru.md)
 
+## 选择使用方式
+
+一次性提醒请下载手动版 ZIP。请选择语言、已安装的声音和三条短语中的一条。先预览文字，再明确请求播放一次。手动版不监控活动，不安装钩子，也不含录音。以下设置针对单独安装的自动提醒版。
+
+[codex-voice-notify-0.2.2-manual.zip](https://github.com/battle-doll/codex-voice-notify/releases/download/v0.2.2/codex-voice-notify-0.2.2-manual.zip) · Python 3.9+ · Windows (System.Speech) · macOS (say) · Linux (eSpeak NG / eSpeak)
+
+---
+
 在 Codex 需要您关注或完成任务时，用私密的本地语音提醒您。
 支持 macOS、Windows 和 Linux。
 

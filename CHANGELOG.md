@@ -2,6 +2,8 @@
 
 ## 0.2.2 - 2026-12-15
 
+- Offer a separate manual ZIP. Pick a local voice and a fixed phrase, preview silently and request one playback. No hooks, bundled audio or background processes are included in this option.
+
 Use `battle-doll` as the developer name in every language.
 
 ## 0.2.1 - 2026-12-15

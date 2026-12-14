@@ -402,11 +402,13 @@ def validate_multilingual_readmes(version: str) -> None:
         lines = text.splitlines()
         if len(lines) < 3 or lines[2] != README_LANGUAGE_SWITCHER:
             fail("README language switcher mismatch: %s" % filename)
+        if f"codex-voice-notify-{version}-manual.zip" not in text:
+            fail("README must link to the on-demand release: %s" % filename)
         version_marker = README_VERSION_PREFIXES[filename] + version
         if text.count(version_marker) < 2:
             fail("README must contain both current-version anchors: %s" % filename)
-        if text.count("\n## ") != 7:
-            fail("README must contain the seven release sections: %s" % filename)
+        if text.count("\n## ") != 8:
+            fail("README must contain the edition selector and seven release sections: %s" % filename)
         if text.count("```") < 8 or text.count("```") % 2:
             fail("README must contain complete cross-platform command blocks: %s" % filename)
         for marker in ("Linux", "doctor", "review-hooks", "approve-hooks", "approvalDigest"):

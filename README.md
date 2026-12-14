@@ -2,6 +2,14 @@
 
 [English](README.md) | [한국어](README.ko.md) | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | [Русский](README.ru.md)
 
+## Choose your edition
+
+For one notification, choose the manual ZIP. Pick a language, an installed voice and one of three phrases. Preview the text, then ask for a single playback. This edition does not monitor activity, install hooks or include recorded clips. The rest of this guide covers the separately installed automatic edition.
+
+[codex-voice-notify-0.2.2-manual.zip](https://github.com/battle-doll/codex-voice-notify/releases/download/v0.2.2/codex-voice-notify-0.2.2-manual.zip) · Python 3.9+ · Windows (System.Speech) · macOS (say) · Linux (eSpeak NG / eSpeak)
+
+---
+
 Hear a private, local voice when Codex needs attention or finishes work.
 Voice Notify for Codex supports macOS, Windows, and Linux.
 

@@ -2,6 +2,14 @@
 
 [English](README.md) | [한국어](README.ko.md) | [日本語](README.ja.md) | [简体中文](README.zh-CN.md) | [Русский](README.ru.md)
 
+## 사용 방식 선택
+
+한 번만 들으려면 수동 재생 ZIP을 선택하세요. 언어, 설치된 목소리, 세 가지 문구 중 하나를 고르고 글로 확인한 뒤 한 번 재생을 요청합니다. 수동판은 작업을 감시하거나 훅을 설치하지 않으며 녹음 음원을 포함하지 않습니다. 아래의 기존 설정 안내는 별도로 설치하는 자동 알림판에 해당합니다.
+
+[codex-voice-notify-0.2.2-manual.zip](https://github.com/battle-doll/codex-voice-notify/releases/download/v0.2.2/codex-voice-notify-0.2.2-manual.zip) · Python 3.9+ · Windows (System.Speech) · macOS (say) · Linux (eSpeak NG / eSpeak)
+
+---
+
 Codex가 주의를 요구하거나 작업을 마쳤을 때 비공개 로컬 음성으로 알려 줍니다.
 macOS, Windows, Linux를 지원합니다.
 
