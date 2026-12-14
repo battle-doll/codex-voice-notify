@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1 - 2026-12-15
+
+- Update five language guides, distinguish GitHub installation from directory availability, and verify the publisher alias and platform requirements. Keep all 100 audio files unchanged.
+
 ## 0.2.0 - 2026-10-03
 
 - Accept current Codex prerelease version strings during compatibility checks.

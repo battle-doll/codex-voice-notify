@@ -201,10 +201,12 @@ README_HOOK_TRUST_MARKERS = {
     ),
 }
 COMMON_README_MARKERS = (
-    "https://chatgpt.com/plugins/plugins_6a6600dd92148191a6dfe0c16eb85c83",
-    "Verified on 2026-08-29",
-    "GLOBAL/AVAILABLE",
-    "**UNLISTED**",
+    "https://developers.openai.com/plugins/deploy/submission",
+    "[SUBMISSION.md](SUBMISSION.md)",
+    "0.2.1 · 배틀돌",
+    "System.Media.SoundPlayer",
+    "afplay",
+    "pw-play",
     "100 WAV",
     "`SessionStart`",
     "`PreToolUse`",
@@ -600,7 +602,11 @@ def main() -> int:
         require_https_url(manifest.get(url_field), "plugin %s" % url_field)
 
     interface = manifest.get("interface")
-    if not isinstance(interface, dict) or set(interface) != EXPECTED_INTERFACE_KEYS:
+    if author["name"] != "battle-doll" or author["url"] != "https://github.com/battle-doll":
+        fail("unexpected publisher attribution")
+    if not isinstance(interface, dict) or interface.get("developerName") != "배틀돌":
+        fail("unexpected developer display name")
+    if set(interface) != EXPECTED_INTERFACE_KEYS:
         fail("plugin interface must contain exactly the release contract keys")
     for interface_field, maximum in INTERFACE_TEXT_LIMITS.items():
         require_bounded_text(

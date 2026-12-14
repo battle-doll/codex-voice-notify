@@ -1,6 +1,6 @@
 {
   "name": "codex-voice-notify",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "license": "MIT",
   "description": "Hear private, offline voice alerts when Codex needs attention or finishes work on macOS, Windows, and Linux.",
   "author": {
@@ -22,7 +22,7 @@
     "displayName": "Voice Notify for Codex",
     "shortDescription": "Private offline Codex alerts",
     "longDescription": "Hear private, offline voice alerts for Codex lifecycle events on macOS, Windows, and Linux. Guided setup checks compatibility and audio, presents the exact Voice Notify hooks for your review, and applies approval only after your consent. Choose female or male voices in Korean, Japanese, English, Russian, or Simplified Chinese; select events; diagnose, test, or mute alerts. Audio stays local and conversation content is never retained or sent. Not for general TTS, narration, transcription, cloud notifications, arbitrary OS audio automation, screenshot action extraction, silent installation, or hook-trust bypass.",
-    "developerName": "battle-doll",
+    "developerName": "배틀돌",
     "category": "Developer Tools",
     "capabilities": [
       "Offline audio",

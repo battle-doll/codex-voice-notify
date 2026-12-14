@@ -51,7 +51,7 @@ class HookApprovalTests(unittest.TestCase):
         (self.root / "hooks").mkdir(parents=True)
         (self.root / ".codex-plugin").mkdir()
         self.root = self.root.resolve()
-        (self.root / ".codex-plugin/plugin.json").write_text(json.dumps({"name":"codex-voice-notify", "version":"0.2.0", "hooks":"./hooks/hooks.json"}))
+        (self.root / ".codex-plugin/plugin.json").write_text(json.dumps({"name":"codex-voice-notify", "version":"0.2.1", "hooks":"./hooks/hooks.json"}))
         self.doc = {"hooks": {"Stop":[{"hooks":[{"type":"command", "command":'/bin/sh "${PLUGIN_ROOT}/hooks/play_notify.sh"', "commandWindows":'powershell.exe -File "${PLUGIN_ROOT}\\hooks\\play_notify.ps1"', "timeout":5}]}]}}
         (self.root / "hooks/hooks.json").write_text(json.dumps(self.doc))
         (self.root / "hooks/play_notify.sh").write_text("#!/bin/sh\nexit 0\n")
