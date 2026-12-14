@@ -62,6 +62,7 @@ class ManualTests(unittest.TestCase):
             extra = doc["extensions"]["com.openai"]
             display = doc.get("interface", extra.get("interface"))
             self.assertEqual(display["developerName"], "battle-doll")
+            self.assertEqual(display["category"], "Productivity")
             self.assertTrue(doc.get("requires_local_executor", extra.get("requires_local_executor")))
             self.assertEqual(extra["publication"]["countries"], [])
             self.assertFalse(extra["review"]["commerce"])

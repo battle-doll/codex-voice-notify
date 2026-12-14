@@ -6,6 +6,12 @@ Updated December 15, 2026
 
 The on-demand skill lists installed voices locally and returns choices to the host. Voice labels, language, the selected fixed phrase and command results can appear in the conversation and are subject to the host's data settings. Playback is audible to nearby listeners. The script uses local speech tools, makes no network calls, and never reads lifecycle events or stores preferences. It does not send conversation text to speech tools. There are no accounts, payments, analytics or background listeners.
 
+### Retention and deletion
+
+The manual helper keeps the list of voices and selected phrase in memory only for the current command. It writes no history. When the command exits, the helper keeps no personal data. The developer receives no copy of the command output. The host may retain conversation history and tool output according to the user's plan, workspace policies and data controls. Use the host's history controls to delete conversations. Device speech settings remain under your operating system's control.
+
+If you choose to open a public support issue, its contents can remain visible until edited or deleted, subject to GitHub's policies. Remove identifying details before posting. You can edit your post or ask for removal through the repository's support channel.
+
 ## Optional automatic edition
 
 Voice Notify for Codex performs local audio playback and local setup only.
@@ -30,6 +36,8 @@ Voice Notify for Codex performs local audio playback and local setup only.
 - Scripts do not install dependencies or update Codex. A separately authorized
   npm/Homebrew CLI update is handled by Codex with the user's permission and may
   contact that package manager's services.
+
+Local preferences and playback state for the automatic edition stay on the device until replaced or deleted. The developer does not store them.
 
 Support reports are optional and user-controlled. Share a minimal, redacted
 reproduction rather than raw diagnostic output, logs, settings, or receipts.

@@ -27,7 +27,7 @@ def package():
     prompts = ["Which Korean voices are installed on this device?",
                "Show the three English notification phrases without playing anything.",
                "Help me pick a Japanese voice for one review reminder. Ask me before playback."]
-    interface.update(shortDescription="Play a voice alert on request",
+    interface.update(category="Productivity", shortDescription="Play a voice alert on request",
                      longDescription="Choose an installed voice and one of three short notifications. Check the exact wording in text, then request one playback. No background monitoring or automatic playback. Requires Python 3.9+ and a supported local speech engine on Windows, macOS or Linux. Voice availability depends on your device.",
                      defaultPrompt=prompts, capabilities=["Local audio on request"])
     extra = {"review": {"prompts": prompts, "commerce": False},
